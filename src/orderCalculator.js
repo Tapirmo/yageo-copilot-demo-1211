@@ -6,6 +6,28 @@
 const TAX_RATE = 0.05; // 台灣營業稅 5%
 
 /**
+ * 驗證訂單客戶與品項
+ * @param {{ customerId: string, items: Array<{ material: string }> }} order
+ * @returns {boolean}
+ */
+function validateOrder(order) {
+  const customerId = order && order.customerId;
+  if (typeof customerId !== 'string' ||
+      customerId.length !== 10 || !/^[0-9]{10}$/.test(customerId)) {
+    throw new Error(`Invalid customer id: ${String(customerId)}`);
+  }
+  if (!Array.isArray(order.items) || order.items.length === 0) {
+    throw new Error('Order must have at least one item');
+  }
+  for (const item of order.items) {
+    if (!item || typeof item.material !== 'string' || item.material.length === 0) {
+      throw new Error('Invalid material');
+    }
+  }
+  return true;
+}
+
+/**
  * 計算單一品項金額（數量 x 單價）
  * @param {{ material: string, quantity: number, unitPrice: number }} item
  * @returns {number}
@@ -52,4 +74,4 @@ function calcTotal(items) {
   return { subtotal, discounted, tax, total: discounted + tax };
 }
 
-module.exports = { TAX_RATE, calcLineAmount, calcSubtotal, applyDiscount, calcTotal };
+module.exports = { TAX_RATE, validateOrder, calcLineAmount, calcSubtotal, applyDiscount, calcTotal };
