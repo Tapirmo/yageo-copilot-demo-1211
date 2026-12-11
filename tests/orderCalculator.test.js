@@ -21,8 +21,16 @@ describe('applyDiscount', () => {
     expect(applyDiscount(10000)).toBe(9500);
   });
 
+  test('未滿 50,000 打 95 折', () => {
+    expect(applyDiscount(49999)).toBeCloseTo(47499.05);
+  });
+
   test('滿 50,000 打 9 折（邊界值）', () => {
     expect(applyDiscount(50000)).toBe(45000);
+  });
+
+  test('超過 50,000 打 9 折', () => {
+    expect(applyDiscount(50001)).toBeCloseTo(45000.9);
   });
 });
 
