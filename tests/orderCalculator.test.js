@@ -20,6 +20,11 @@ describe('validateOrder', () => {
     }
   );
 
+  test('錯誤訊息包含收到的客戶編號', () => {
+    expect(() => validateOrder({ customerId: '123456789a', items: [item] }))
+      .toThrow('Invalid customer id: 123456789a');
+  });
+
   test.each([undefined, null, [], {}, 'item'])('拒絕無效或空的品項清單：%p', (items) => {
     expect(() => validateOrder({ customerId: '0000100234', items }))
       .toThrow('Order must have at least one item');

@@ -11,9 +11,10 @@ const TAX_RATE = 0.05; // 台灣營業稅 5%
  * @returns {boolean}
  */
 function validateOrder(order) {
-  if (!order || typeof order.customerId !== 'string' ||
-      order.customerId.length !== 10 || !/^[0-9]{10}$/.test(order.customerId)) {
-    throw new Error('Invalid customer id');
+  const customerId = order && order.customerId;
+  if (typeof customerId !== 'string' ||
+      customerId.length !== 10 || !/^[0-9]{10}$/.test(customerId)) {
+    throw new Error(`Invalid customer id: ${String(customerId)}`);
   }
   if (!Array.isArray(order.items) || order.items.length === 0) {
     throw new Error('Order must have at least one item');
