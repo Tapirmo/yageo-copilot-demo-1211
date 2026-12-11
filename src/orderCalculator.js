@@ -57,7 +57,7 @@ function calcSubtotal(items) {
  * @returns {number}
  */
 function applyDiscount(subtotal) {
-  if (subtotal > 50000) return subtotal * 0.9;
+  if (subtotal >= 50000) return subtotal * 0.9;
   if (subtotal >= 10000) return subtotal * 0.95;
   return subtotal;
 }
